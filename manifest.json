@@ -1,0 +1,10 @@
+{
+    "display_name": "메시지 액션 줄바꿈",
+    "loading_order": 1000,
+    "requires": [],
+    "optional": [],
+    "css": "style.css",
+    "author": "담은",
+    "version": "1.0.0",
+    "homePage": "https://github.com/foreverharibo-boop/message-actions-wrap"
+}

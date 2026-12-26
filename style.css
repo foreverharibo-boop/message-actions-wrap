@@ -1,0 +1,75 @@
+/* Message Actions Wrap 1.0.0
+ * Layout only: SillyTavern and each extension keep control of visibility,
+ * event handlers and button order. Never force display on individual actions.
+ */
+
+/* Allow the header and its flex children to fit narrow message columns. */
+#chat .mes > .mes_block {
+    min-width: 0;
+}
+
+#chat .mes > .mes_block > .ch_name {
+    flex-wrap: wrap !important;
+    height: auto !important;
+    max-height: none !important;
+}
+
+#chat .mes > .mes_block > .ch_name > .flex1 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Keep the collapsed ellipsis/edit controls compact. */
+#chat .mes .mes_buttons {
+    flex: 0 1 auto;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    align-items: flex-start !important;
+}
+
+/* An expanded toolbar gets its own full-width line below the name. */
+#chat .mes .mes_buttons:has(> .extraMesButtons.visible),
+body.expandMessageActions #chat .mes .mes_buttons {
+    flex-basis: 100% !important;
+    width: 100% !important;
+}
+
+#chat .mes .mes_buttons,
+#chat .mes .mes_buttons > .extraMesButtons {
+    flex-wrap: wrap !important;
+    align-items: center;
+    align-content: flex-start;
+    row-gap: 6px;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    white-space: normal;
+}
+
+#chat .mes .mes_buttons > .extraMesButtons {
+    flex: 1 1 10rem;
+    min-width: min(100%, 10rem) !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+}
+
+/* Preserve hidden/conditional buttons; only change sizing, never display. */
+#chat .mes .mes_buttons > :not(.extraMesButtons),
+#chat .mes .mes_buttons > .extraMesButtons > * {
+    flex-shrink: 0 !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+@media (pointer: coarse) {
+    #chat .mes .mes_buttons > .mes_button,
+    #chat .mes .mes_buttons > .extraMesButtons > .mes_button {
+        min-width: 32px;
+        min-height: 32px;
+        line-height: 30px;
+        text-align: center;
+    }
+}
